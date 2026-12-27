@@ -1,0 +1,82 @@
+"""Single source of experiment settings. Edit this file before a new run."""
+from pathlib import Path
+
+# Paths / data
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
+ROAD_NETWORK_PATH = DATA_DIR / "mandl_links.csv"
+HOURLY_DEMAND_DIR = DATA_DIR / "od"
+INITIAL_NETWORK_PATH = DATA_DIR / "initial_network.json"
+RESULTS_DIR = BASE_DIR / "results"
+HOURS_PER_DAY = 24
+DEMAND_FACTORS = {"low_080": .80, "moderate_090": .90, "Original": 1.0, "high_105": 1.05, "high_115": 1.15}
+
+# Transit constraints and evaluation
+MIN_STOPS = 2
+MAX_STOPS = 8
+MAX_ROUTES = 8
+MAX_FLEET = 99
+COVERAGE_TARGET = 0.95
+EVALUATION_BUDGET = 50
+PREVENT_REVISITS = True
+ENVIRONMENT_VARIANT = "combined"  # normal, coverage, combined
+BUS_SEATS = 40
+LOAD_FACTOR = 1.25
+MIN_FREQUENCY = 1.0
+FREQUENCY_MAX_ITERATIONS = 500
+FREQUENCY_TOLERANCE = 1e-6
+FREQUENCY_DAMPING = 0.5
+DIRECT_PATH_TOLERANCE = 0.50
+TRANSFER_PATH_TOLERANCE = 0.10
+TRANSFER_PENALTY = 5.0
+MINUTES_PER_HOUR = 60.0
+NUMERICAL_EPSILON = 1e-9
+
+# Normalized reward
+T_REF = 30.0
+W_QUALITY = 1.0
+W_OPERATION = 0.15
+W_TRANSITION = 0.05
+W_VIOLATION = 1.0
+REWARD_VARIANTS = ("R0", "R1", "R2", "R3")
+REWARD_VARIANT = "R3"
+W_COVERAGE_SHORTFALL = 2.0
+W_R2_VIOLATION = 2.0
+W_R3_FLEET = 0.10
+W_R3_OPERATING_TIME = 0.05
+INFEASIBLE_REWARD = -1.0
+REWARD_CHECK_TOLERANCE = 1e-8
+
+# State normalization and neural network
+OD_SCALE = 2000.0
+TIME_SCALE = 60.0
+FREQ_SCALE = 50.0
+EMBEDDING_SIZE = 64
+NUM_GNN_LAYERS = 2
+ROUTE_EMBEDDING_SIZE = 64
+ACTION_EMBEDDING_SIZE = 64
+ACTION_HIDDEN_SIZE = 128
+STATE_EMBEDDING_SIZE = 128
+Q_HIDDEN_SIZE_1 = 128
+Q_HIDDEN_SIZE_2 = 64
+
+# Double DQN and training
+SEED = 42
+EPISODES = 500
+LEARNING_RATE = 0.001
+HOURLY_GAMMA = 0.9
+EDIT_GAMMA = 1.0
+BUFFER_CAPACITY = 10000
+BATCH_SIZE = 32
+WARMUP_STEPS = 128
+TARGET_UPDATE_INTERVAL = 20
+GRADIENT_CLIP = 10.0
+HUBER_BETA = 1.0
+EPSILON_START = 1.0
+EPSILON_END = 0.05
+EPSILON_DECAY_EPISODES = 400  # first 1-based episode at EPSILON_END
+TRAIN_EVERY = 8
+EVALUATE_EVERY = 25  # fewer evaluations during long runs; set 8 to match Lesson 48
+CHECKPOINT_EVERY = 10  # completed episodes; full replay saved for resume
+TORCH_THREADS = 1  # CPU; increase only after benchmarking
+
